@@ -227,54 +227,23 @@
         const match = String(url || "").match(/status\/(\d+)/);
         return match ? match[1] : "";
       }
-      function loadVideoFallback(video, id) {
-        const frame = document.createElement("iframe");
-        frame.className = "x-video-frame";
-        frame.src = "https://twitter.com/i/videos/tweet/" + id;
-        frame.allow = "autoplay; encrypted-media; picture-in-picture";
-        frame.allowFullscreen = true;
-        frame.title = "Video";
-        video.replaceWith(frame);
-      }
-      async function fetchJson(url, timeoutMs) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs || 12000);
-        try {
-          const res = await fetch(url, { signal: controller.signal });
-          if (!res.ok) throw new Error("Request failed");
-          return await res.json();
-        } finally { clearTimeout(timer); }
-      }
-      // Fast lookup first, slow relay only as backup
-      async function fetchVideoData(id) {
-        try {
-          const data = await fetchJson("https://api.vxtwitter.com/status/" + id, 10000);
-          const media = (data.media_extended || []).find((m) => m.type === "video" && m.url);
-          if (media) return { url: media.url, poster: media.thumbnail_url || "", width: media.size && media.size.width, height: media.size && media.size.height };
-        } catch (e) {}
-        try {
-          const token = ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, "");
-          const apiUrl = "https://cdn.syndication.twimg.com/tweet-result?id=" + id + "&token=" + token + "&lang=en";
-          const data = await fetchJson("https://api.allorigins.win/raw?url=" + encodeURIComponent(apiUrl), 15000);
-          const media = (data.mediaDetails || []).find((m) => m.type === "video" && m.video_info);
-          const variants = ((media && media.video_info.variants) || []).filter((v) => v.content_type === "video/mp4").sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-          if (variants.length) return { url: variants[0].url, poster: media.media_url_https || "", width: media.original_info && media.original_info.width, height: media.original_info && media.original_info.height };
-        } catch (e) {}
-        return null;
-      }
-      async function loadVideoCard(card) {
-        const video = card.querySelector("video");
-        const id = videoPostId(card.getAttribute("data-video-post"));
-        if (!video || !id) return;
-        try {
-          const media = await fetchVideoData(id);
-          if (!media || !media.url) throw new Error("No video file found");
-          if (media.poster) video.poster = media.poster;
-          if (media.width && media.height) video.style.aspectRatio = media.width + " / " + media.height;
-          video.src = media.url;
-        } catch (e) {
-          loadVideoFallback(video, id);
-        }
+      // Show the official X video player for one card
+      function loadVideoCard(card) {
+        return new Promise((resolve) => {
+          const holder = card.querySelector(".x-video");
+          const id = videoPostId(card.getAttribute("data-video-post"));
+          if (!holder || !id) { resolve(); return; }
+          const frame = document.createElement("iframe");
+          frame.className = "x-video-frame";
+          frame.src = "https://twitter.com/i/videos/tweet/" + id;
+          frame.allow = "autoplay; encrypted-media; picture-in-picture";
+          frame.allowFullscreen = true;
+          frame.title = "Video";
+          frame.onload = () => resolve();
+          frame.onerror = () => resolve();
+          setTimeout(resolve, 10000);
+          holder.replaceWith(frame);
+        });
       }
       // Load videos one by one when started
       let videosLoadingStarted = false;
@@ -3818,5 +3787,5 @@ async function syncRepositoryFilesAutomatically() {
       window.catalogLoadComplete = true;
     });
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61d07dc3ec8a2e0',t:'MTc5NTkwNzI2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61d07dc3ec8a2e0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61d15b46e8ba102',t:'MTc5NTkwNzgzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61d15b46e8ba102',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
