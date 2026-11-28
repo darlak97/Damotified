@@ -52,6 +52,19 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #475569;
     }
+    .x-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+    .x-video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+      background: #000;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-sky-500/30">
@@ -142,6 +155,137 @@
       </details>
     </div>
   </section>
+  <section id="videosWrapper" class="max-w-7xl w-full mx-auto px-4 pt-4">
+    <details id="videosSection" open class="bg-slate-900/60 border border-slate-800/80 rounded-2xl overflow-hidden group">
+      <summary class="px-3.5 py-2.5 flex items-center justify-between cursor-pointer text-xs text-slate-400 hover:text-slate-200 select-none">
+        <span class="font-semibold flex items-center gap-1.5">
+          <span class="text-sky-400 transition-transform group-open:rotate-90">&#9656;</span>
+          <span class="text-slate-200">Videos</span>
+        </span>
+        <span class="text-[11px] mono text-slate-500">Click to expand / collapse</span>
+      </summary>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 border-t border-slate-800/80">
+          <article data-video-post="https://x.com/darlak97/status/2119029962460344758/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-3.5 pt-3 pb-2.5 space-y-1">
+              <h3 class="text-sm font-bold text-white">Spawn Void - Preview</h3>
+              <a href="https://x.com/darlak97/status/2119029962460344758/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
+            </div>
+            <div class="bg-black mt-auto">
+              <video class="x-video" controls preload="none" playsinline></video>
+            </div>
+          </article>
+          <article data-video-post="https://x.com/darlak97/status/2121202965193371768/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-3.5 pt-3 pb-2.5 space-y-1">
+              <h3 class="text-sm font-bold text-white">And businesses in Hytale are growing!.. I think.</h3>
+              <a href="https://x.com/darlak97/status/2121202965193371768/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
+            </div>
+            <div class="bg-black mt-auto">
+              <video class="x-video" controls preload="none" playsinline></video>
+            </div>
+          </article>
+          <article data-video-post="https://x.com/darlak97/status/2123022126328459551/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-3.5 pt-3 pb-2.5 space-y-1">
+              <h3 class="text-sm font-bold text-white">Riot after giving Hytale back to Simon</h3>
+              <a href="https://x.com/darlak97/status/2123022126328459551/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
+            </div>
+            <div class="bg-black mt-auto">
+              <video class="x-video" controls preload="none" playsinline></video>
+            </div>
+          </article>
+		  <article data-video-post="https://x.com/darlak97/status/2123372327450927137/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-3.5 pt-3 pb-2.5 space-y-1">
+              <h3 class="text-sm font-bold text-white">Even lone spiders try to 'get closer'.</h3>
+              <a href="https://x.com/darlak97/status/2123372327450927137/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
+            </div>
+            <div class="bg-black mt-auto">
+              <video class="x-video" controls preload="none" playsinline></video>
+            </div>
+          </article>
+		  <article data-video-post="https://x.com/darlak97/status/2124103421590655384/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-3.5 pt-3 pb-2.5 space-y-1">
+              <h3 class="text-sm font-bold text-white">At least they see things from a different perspective.</h3>
+              <a href="https://x.com/darlak97/status/2124103421590655384/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
+            </div>
+            <div class="bg-black mt-auto">
+              <video class="x-video" controls preload="none" playsinline></video>
+            </div>
+          </article>
+		  <article data-video-post="https://x.com/darlak97/status/2126256034822140256/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-3.5 pt-3 pb-2.5 space-y-1">
+              <h3 class="text-sm font-bold text-white">The mushees seem to come in different sizes.</h3>
+              <a href="https://x.com/darlak97/status/2126256034822140256/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
+            </div>
+            <div class="bg-black mt-auto">
+              <video class="x-video" controls preload="none" playsinline></video>
+            </div>
+          </article>
+      </div>
+    </details>
+    <script>
+      // Load each video file from its post link.
+      function videoPostId(url) {
+        const match = String(url || "").match(/status\/(\d+)/);
+        return match ? match[1] : "";
+      }
+      function loadVideoFallback(video, id) {
+        const frame = document.createElement("iframe");
+        frame.className = "x-video-frame";
+        frame.src = "https://twitter.com/i/videos/tweet/" + id;
+        frame.allow = "autoplay; encrypted-media; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.title = "Video";
+        video.replaceWith(frame);
+      }
+      async function fetchJson(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs || 12000);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) throw new Error("Request failed");
+          return await res.json();
+        } finally { clearTimeout(timer); }
+      }
+      // Fast lookup first, slow relay only as backup
+      async function fetchVideoData(id) {
+        try {
+          const data = await fetchJson("https://api.vxtwitter.com/status/" + id, 10000);
+          const media = (data.media_extended || []).find((m) => m.type === "video" && m.url);
+          if (media) return { url: media.url, poster: media.thumbnail_url || "", width: media.size && media.size.width, height: media.size && media.size.height };
+        } catch (e) {}
+        try {
+          const token = ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, "");
+          const apiUrl = "https://cdn.syndication.twimg.com/tweet-result?id=" + id + "&token=" + token + "&lang=en";
+          const data = await fetchJson("https://api.allorigins.win/raw?url=" + encodeURIComponent(apiUrl), 15000);
+          const media = (data.mediaDetails || []).find((m) => m.type === "video" && m.video_info);
+          const variants = ((media && media.video_info.variants) || []).filter((v) => v.content_type === "video/mp4").sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+          if (variants.length) return { url: variants[0].url, poster: media.media_url_https || "", width: media.original_info && media.original_info.width, height: media.original_info && media.original_info.height };
+        } catch (e) {}
+        return null;
+      }
+      async function loadVideoCard(card) {
+        const video = card.querySelector("video");
+        const id = videoPostId(card.getAttribute("data-video-post"));
+        if (!video || !id) return;
+        try {
+          const media = await fetchVideoData(id);
+          if (!media || !media.url) throw new Error("No video file found");
+          if (media.poster) video.poster = media.poster;
+          if (media.width && media.height) video.style.aspectRatio = media.width + " / " + media.height;
+          video.src = media.url;
+        } catch (e) {
+          loadVideoFallback(video, id);
+        }
+      }
+      // Load videos one by one when started
+      let videosLoadingStarted = false;
+      window.startVideoLoading = async function () {
+        if (videosLoadingStarted) return;
+        videosLoadingStarted = true;
+        const cards = document.querySelectorAll("[data-video-post]");
+        for (const card of cards) await loadVideoCard(card);
+      };
+    </script>
+  </section>
   <section id="showcaseGridView" class="flex-1 max-w-7xl w-full mx-auto px-4 py-4 flex flex-col gap-4">
     <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2">
@@ -168,7 +312,7 @@
       </div>
     </div>
 	
-    <div id="modelsGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5 pb-8">
+    <div id="modelsGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
     </div>
   </section>
   <main id="detailInspectorView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -1769,7 +1913,7 @@ async function syncRepositoryFilesAutomatically() {
         if (statusEl) statusEl.textContent = REPO_CATALOG.length
           ? "Auto-detected " + REPO_CATALOG.length + " model(s), " + REPO_CATALOG.reduce((n, m) => n + m.attachments.length, 0) + " attachment(s) and " + REPO_CATALOG.reduce((n, m) => n + (m.animations || []).length + ((m._pendingAnims || []).length), 0) + " animation(s)"
           : "No .blockymodel found in Models/<Model>/ - add a subfolder and reload";
-        loadRemainingAnimations(orphans).then(() => {
+        syncRepositoryFilesAutomatically._remainingPromise = loadRemainingAnimations(orphans).then(() => {
           refreshUIAfterAnimationSync();
           if (statusEl && REPO_CATALOG.length) statusEl.textContent = "Auto-detected " + REPO_CATALOG.length + " model(s), " + REPO_CATALOG.reduce((n, m) => n + m.attachments.length, 0) + " attachment(s) and " + getTotalAnimationCount() + " animation(s)";
         }).catch(() => {});
@@ -2561,10 +2705,13 @@ async function syncRepositoryFilesAutomatically() {
       appState.activeTab = tabName;
       const gridView = document.getElementById("showcaseGridView");
       const inspView = document.getElementById("detailInspectorView");
+      const videosView = document.getElementById("videosWrapper");
 
       if (tabName === "showcase") {
         gridView.classList.remove("hidden");
         inspView.classList.add("hidden");
+        if (videosView) videosView.classList.remove("hidden");
+        if (window.catalogLoadComplete && window.startVideoLoading) window.startVideoLoading();
         if (!skipHashUpdate) {
           updateUrlSublink("#/showcase");
         }
@@ -2572,6 +2719,7 @@ async function syncRepositoryFilesAutomatically() {
       } else {
         gridView.classList.add("hidden");
         inspView.classList.remove("hidden");
+        if (videosView) videosView.classList.add("hidden");
         if (!skipHashUpdate) {
           updateUrlSublink(computeModelSublinkHash(appState.activeModelIndex, appState.activeClipIndex));
         }
@@ -3661,10 +3809,14 @@ async function syncRepositoryFilesAutomatically() {
     window.addEventListener("load", async () => {
       initInspectorScene();
       wireUiControls();
+      // Videos load first, one by one
+      if (window.startVideoLoading) await window.startVideoLoading();
       await syncRepositoryFilesAutomatically(); // discover models/attachments/animations, then build the UI
       updateHeaderCounts();
       requestAnimationFrame(animateLoop);
+      try { if (syncRepositoryFilesAutomatically._remainingPromise) await syncRepositoryFilesAutomatically._remainingPromise; } catch (e) {}
+      window.catalogLoadComplete = true;
     });
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a52e75f67f4d08d8',t:'MTc5MzQwNTY3OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a52e75f67f4d08d8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61d07dc3ec8a2e0',t:'MTc5NTkwNzI2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61d07dc3ec8a2e0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
