@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>darlak97 Portfolio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -64,6 +65,38 @@
       border: 0;
       display: block;
       background: #000;
+    }
+    .x-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border: 0;
+      border-radius: 9999px;
+      background: #1d9bf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .x-play-btn:hover {
+      background: #1a8cd8;
+    }
+    .x-play-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: #fff;
+      margin-left: 3px;
+    }
+    @keyframes xPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .x-play-btn.loading {
+      animation: xPulse 1s ease-in-out infinite;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -170,8 +203,11 @@
               <h3 class="text-sm font-bold text-white">Spawn Void - Preview</h3>
               <a href="https://x.com/darlak97/status/2119029962460344758/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
             </div>
-            <div class="bg-black mt-auto">
-              <video class="x-video" controls preload="none" playsinline></video>
+            <div class="relative bg-black mt-auto">
+              <video class="x-video" preload="none" playsinline referrerpolicy="no-referrer"></video>
+              <button type="button" class="x-play-btn" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              </button>
             </div>
           </article>
           <article data-video-post="https://x.com/darlak97/status/2121202965193371768/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
@@ -179,8 +215,11 @@
               <h3 class="text-sm font-bold text-white">And businesses in Hytale are growing!.. I think.</h3>
               <a href="https://x.com/darlak97/status/2121202965193371768/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
             </div>
-            <div class="bg-black mt-auto">
-              <video class="x-video" controls preload="none" playsinline></video>
+            <div class="relative bg-black mt-auto">
+              <video class="x-video" preload="none" playsinline referrerpolicy="no-referrer"></video>
+              <button type="button" class="x-play-btn" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              </button>
             </div>
           </article>
           <article data-video-post="https://x.com/darlak97/status/2123022126328459551/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
@@ -188,8 +227,11 @@
               <h3 class="text-sm font-bold text-white">Riot after giving Hytale back to Simon</h3>
               <a href="https://x.com/darlak97/status/2123022126328459551/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
             </div>
-            <div class="bg-black mt-auto">
-              <video class="x-video" controls preload="none" playsinline></video>
+            <div class="relative bg-black mt-auto">
+              <video class="x-video" preload="none" playsinline referrerpolicy="no-referrer"></video>
+              <button type="button" class="x-play-btn" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              </button>
             </div>
           </article>
 		  <article data-video-post="https://x.com/darlak97/status/2123372327450927137/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
@@ -197,8 +239,11 @@
               <h3 class="text-sm font-bold text-white">Even lone spiders try to 'get closer'.</h3>
               <a href="https://x.com/darlak97/status/2123372327450927137/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
             </div>
-            <div class="bg-black mt-auto">
-              <video class="x-video" controls preload="none" playsinline></video>
+            <div class="relative bg-black mt-auto">
+              <video class="x-video" preload="none" playsinline referrerpolicy="no-referrer"></video>
+              <button type="button" class="x-play-btn" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              </button>
             </div>
           </article>
 		  <article data-video-post="https://x.com/darlak97/status/2124103421590655384/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
@@ -206,8 +251,11 @@
               <h3 class="text-sm font-bold text-white">At least they see things from a different perspective.</h3>
               <a href="https://x.com/darlak97/status/2124103421590655384/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
             </div>
-            <div class="bg-black mt-auto">
-              <video class="x-video" controls preload="none" playsinline></video>
+            <div class="relative bg-black mt-auto">
+              <video class="x-video" preload="none" playsinline referrerpolicy="no-referrer"></video>
+              <button type="button" class="x-play-btn" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              </button>
             </div>
           </article>
 		  <article data-video-post="https://x.com/darlak97/status/2126256034822140256/video/1" class="bg-slate-950/70 border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col">
@@ -215,8 +263,11 @@
               <h3 class="text-sm font-bold text-white">The mushees seem to come in different sizes.</h3>
               <a href="https://x.com/darlak97/status/2126256034822140256/video/1" target="_blank" rel="noopener" class="text-xs text-sky-300 mono hover:text-sky-200">Post link</a>
             </div>
-            <div class="bg-black mt-auto">
-              <video class="x-video" controls preload="none" playsinline></video>
+            <div class="relative bg-black mt-auto">
+              <video class="x-video" preload="none" playsinline referrerpolicy="no-referrer"></video>
+              <button type="button" class="x-play-btn" aria-label="Play video">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              </button>
             </div>
           </article>
       </div>
@@ -227,23 +278,60 @@
         const match = String(url || "").match(/status\/(\d+)/);
         return match ? match[1] : "";
       }
-      // Show the official X video player for one card
-      function loadVideoCard(card) {
-        return new Promise((resolve) => {
-          const holder = card.querySelector(".x-video");
-          const id = videoPostId(card.getAttribute("data-video-post"));
-          if (!holder || !id) { resolve(); return; }
-          const frame = document.createElement("iframe");
-          frame.className = "x-video-frame";
-          frame.src = "https://twitter.com/i/videos/tweet/" + id;
-          frame.allow = "autoplay; encrypted-media; picture-in-picture";
-          frame.allowFullscreen = true;
-          frame.title = "Video";
-          frame.onload = () => resolve();
-          frame.onerror = () => resolve();
-          setTimeout(resolve, 10000);
-          holder.replaceWith(frame);
-        });
+      function loadVideoFallback(video, id) {
+        const frame = document.createElement("iframe");
+        frame.className = "x-video-frame";
+        frame.src = "https://twitter.com/i/videos/tweet/" + id;
+        frame.allow = "autoplay; encrypted-media; picture-in-picture";
+        frame.allowFullscreen = true;
+        frame.title = "Video";
+        video.replaceWith(frame);
+      }
+      async function fetchJson(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs || 10000);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) throw new Error("Request failed");
+          return await res.json();
+        } finally { clearTimeout(timer); }
+      }
+      // Get the 720p video file (or the best available) for one card
+      async function loadVideoCard(card) {
+        const video = card.querySelector("video");
+        const playBtn = card.querySelector(".x-play-btn");
+        const id = videoPostId(card.getAttribute("data-video-post"));
+        if (!video || !id) return;
+        try {
+          const data = await fetchJson("https://api.fxtwitter.com/status/" + id, 10000);
+          const media = data && data.tweet && data.tweet.media && (data.tweet.media.videos || [])[0];
+          if (!media || !media.url) throw new Error("No video file found");
+          let src = media.url;
+          const mp4s = (media.formats || []).filter((f) => f.container === "mp4" && f.url).map((f) => { const m = f.url.match(/\/(\d+)x(\d+)\//); return { url: f.url, h: m ? Number(m[2]) : 0 }; }).filter((f) => f.h > 0);
+          if (mp4s.length) {
+            const at720 = mp4s.filter((f) => f.h <= 720).sort((a, b) => b.h - a.h)[0] || mp4s.slice().sort((a, b) => a.h - b.h)[0];
+            src = at720.url;
+          }
+          if (media.thumbnail_url) video.poster = media.thumbnail_url;
+          if (media.width && media.height) video.style.aspectRatio = media.width + " / " + media.height;
+          // Fetch the file without a referrer, or X blocks it
+          if (playBtn) playBtn.addEventListener("click", async () => {
+            playBtn.classList.add("loading");
+            try {
+              const fileRes = await fetch(src, { referrerPolicy: "no-referrer" });
+              if (!fileRes.ok) throw new Error("Video file failed");
+              video.src = URL.createObjectURL(await fileRes.blob());
+            } catch (err) {
+              video.src = src;
+            }
+            playBtn.style.display = "none";
+            video.controls = true;
+            video.play().catch(() => {});
+          });
+        } catch (e) {
+          if (playBtn) playBtn.remove();
+          loadVideoFallback(video, id);
+        }
       }
       // Load videos one by one when started
       let videosLoadingStarted = false;
@@ -3787,5 +3875,5 @@ async function syncRepositoryFilesAutomatically() {
       window.catalogLoadComplete = true;
     });
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61d15b46e8ba102',t:'MTc5NTkwNzgzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61d15b46e8ba102',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61d39919bb4f907',t:'MTc5NTkwOTMwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61d39919bb4f907',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
